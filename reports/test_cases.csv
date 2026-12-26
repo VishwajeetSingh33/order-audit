@@ -1,0 +1,31 @@
+test,story,rule,order,setup,expected,result
+TC01,US01,R01,1,Use unchanged valid order 1,Pass,PASS
+TC02,US01,R01,986,Reuse the previous transaction ID,Flag,PASS
+TC03,US02,R02,1,Use unchanged valid order 1,Pass,PASS
+TC04,US02,R02,1414,Apply a 30 percent discount,Flag,PASS
+TC05,US03,R03,1,Use unchanged valid order 1,Pass,PASS
+TC06,US03,R03,228,Set discount to minus 50,Flag,PASS
+TC07,US04,R04,1,Use unchanged valid order 1,Pass,PASS
+TC08,US04,R04,4392,Set quantity to zero,Flag,PASS
+TC09,US05,R05,1,Use unchanged valid order 1,Pass,PASS
+TC10,US05,R05,3732,Set price to zero,Flag,PASS
+TC11,US06,R06,1,Use unchanged valid order 1,Pass,PASS
+TC12,US06,R06,2736,Clear the customer key,Flag,PASS
+TC13,US07,R07,1,Use unchanged valid order 1,Pass,PASS
+TC14,US07,R07,1276,Use an unregistered buyer key,Flag,PASS
+TC15,US08,R08,1,Use unchanged valid order 1,Pass,PASS
+TC16,US08,R08,4504,Deliver one day before purchase,Flag,PASS
+TC17,US09,R09,1,Use unchanged valid order 1,Pass,PASS
+TC18,US09,R09,3154,Remove the date on a delivered order,Flag,PASS
+TC19,US10,R10,1,Use unchanged valid order 1,Pass,PASS
+TC20,US10,R10,2104,Cancel a captured order without reversal,Flag,PASS
+TC21,US11,R11,1,Use unchanged valid order 1,Pass,PASS
+TC22,US11,R11,1384,Refund 100 above payment,Flag,PASS
+TC23,US12,R12,1,Use unchanged valid order 1,Pass,PASS
+TC24,US12,R12,1452,Post a refund of minus 25,Flag,PASS
+TC25,US13,R13,1,Use unchanged valid order 1,Pass,PASS
+TC26,US13,R13,2606,Increase gross by 100 and adjust payment,Flag,PASS
+TC27,US14,R14,1,Use unchanged valid order 1,Pass,PASS
+TC28,US14,R14,3274,Collect 40 less than due,Flag,PASS
+TC29,US15,R15,1,Use unchanged valid order 1,Pass,PASS
+TC30,US15,R15,318,Submit a USD order,Flag,PASS

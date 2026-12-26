@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>ORDER AUDIT | Vishwajeet Singh</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font: 15px system-ui;
+      background: #f2f5f7;
+      color: #14283a;
+      max-width: 1260px;
+      margin: auto;
+      padding: 0 4% 40px;
+    }
+    header,
+    .line,
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+    header {
+      border-bottom: 1px solid #cbd6dd;
+      padding: 21px 0;
+    }
+    a,
+    b {
+      color: #086556;
+    }
+    a {
+      text-decoration: none;
+      font-weight: 600;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    strong {
+      letter-spacing: 2px;
+    }
+    h1 {
+      font-size: clamp(28px, 3vw, 42px);
+      margin: 24px 0 7px;
+      letter-spacing: -1px;
+    }
+    h2 {
+      font-size: 19px;
+      margin: 0 0 10px;
+    }
+    p {
+      line-height: 1.55;
+      margin: 6px 0 15px;
+    }
+    small,
+    footer {
+      color: #506479;
+      font-size: 13px;
+    }
+    select,
+    input,
+    button {
+      font: inherit;
+      padding: 9px 12px;
+      border: 1px solid #bccdd2;
+      background: white;
+      color: inherit;
+      border-radius: 8px;
+      max-width: 100%;
+    }
+    button {
+      background: #125c55;
+      color: white;
+      cursor: pointer;
+    }
+    article,
+    section {
+      background: white;
+      border: 1px solid #dae2e5;
+      border-radius: 14px;
+      padding: 19px;
+      min-width: 0;
+      overflow: auto;
+    }
+    article:first-child {
+      background: #15394a;
+      color: white;
+    }
+    article:first-child small {
+      color: #bfe9df;
+    }
+    article div {
+      font-weight: 650;
+      font-size: clamp(22px, 2.3vw, 32px);
+      margin-top: 6px;
+    }
+    .cards,
+    .split {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin: 16px 0;
+    }
+    .split {
+      grid-template-columns: 1.3fr 1fr;
+    }
+    .bar {
+      display: grid;
+      grid-template-columns: minmax(125px, 34%) 1fr 85px;
+      gap: 10px;
+      align-items: center;
+      margin: 14px 0;
+      font-size: 14px;
+    }
+    .track {
+      background: #edf3f4;
+      border-radius: 4px;
+    }
+    em {
+      display: block;
+      height: 12px;
+      background: #147f74;
+      border-radius: 4px;
+    }
+    .bar:first-of-type em {
+      background: #ce6336;
+    }
+    output {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-size: 14px;
+    }
+    th,
+    td {
+      border-bottom: 1px solid #e4eaef;
+      padding: 11px 8px;
+      white-space: nowrap;
+    }
+    th {
+      color: #52687a;
+      font-size: 12px;
+    }
+    td:first-child,
+    th:first-child {
+      text-align: left;
+    }
+    footer {
+      margin-top: 20px;
+    }
+    aside {
+      background: #e1f2ec;
+      border-radius: 9px;
+      padding: 14px;
+      margin-top: 12px;
+      line-height: 1.6;
+    }
+    pre {
+      white-space: pre-wrap;
+      background: #15394a;
+      color: #d6fff4;
+      padding: 15px;
+      border-radius: 10px;
+    }
+    form {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    input {
+      flex: 1;
+      min-width: 180px;
+    }
+    label {
+      font-size: 13px;
+    }
+    label select {
+      margin-left: 5px;
+    }
+    nav {
+      justify-content: start;
+    }
+    @media (max-width: 800px) {
+      .cards {
+        grid-template-columns: 1fr 1fr;
+      }
+      .split {
+        grid-template-columns: 1fr;
+      }
+      article,
+      section {
+        padding: 12px;
+      }
+      .bar {
+        grid-template-columns: 120px 1fr 70px;
+        gap: 5px;
+        font-size: 13px;
+      }
+    }
+  </style>
+  <header>
+    <strong>ORDER AUDIT</strong
+    ><small>SYNTHETIC DATA &nbsp; / &nbsp; PORTFOLIO STUDY</small
+    ><a href="https://github.com/VishwajeetSingh33/order-audit"
+      >View on GitHub ↗</a
+    >
+  </header>
+  <h1>Which order exceptions need review?</h1>
+  <p>
+    5,000 simulated orders · 15 controls · 300 deliberately injected errors.
+  </p>
+  <nav></nav>
+  <main></main>
+  <footer>
+    Vishwajeet Singh &nbsp; · &nbsp; Review amounts are estimates, not realized
+    losses.
+  </footer>
+  <script>
+    const rows = __ROWS__,
+      extra = __EXTRA__,
+      $ = (s) => document.querySelector(s),
+      sum = (a, k) => a.reduce((t, x) => t + x[k], 0),
+      f = (n) => n.toLocaleString("en-IN", { maximumFractionDigits: 1 }),
+      pc = (n, d) => (d ? f((100 * n) / d) + "%" : "—"),
+      money = (n) => "₹" + f(n),
+      uni = (k) => [...new Set(rows.map((x) => x[k]))];
+    const option = (k, label, all) =>
+      "<label>" +
+      label +
+      ' <select id="' +
+      k +
+      '"><option value="">' +
+      all +
+      "</option>" +
+      uni(k)
+        .map((x) => "<option>" + x + "</option>")
+        .join("") +
+      "</select></label>";
+    const cards = (a) =>
+      '<div class="cards">' +
+      a
+        .map(
+          ([k, v]) =>
+            "<article><small>" + k + "</small><div>" + v + "</div></article>",
+        )
+        .join("") +
+      "</div>";
+    const panel = (h, s) => "<section><h2>" + h + "</h2>" + s + "</section>";
+    function bars(a, format = f) {
+      let max = Math.max(1, ...a.map((x) => x[1]));
+      return a
+        .sort((a, b) => b[1] - a[1])
+        .map(
+          ([k, n]) =>
+            '<div class="bar"><span>' +
+            k +
+            '</span><div class="track"><em style="width:' +
+            (100 * n) / max +
+            '%"></em></div><output>' +
+            format(n) +
+            "</output></div>",
+        )
+        .join("");
+    }
+    const table = (keys, a) =>
+      "<table><tr>" +
+      keys.map((k) => "<th>" + k + "</th>").join("") +
+      "</tr>" +
+      a
+        .map(
+          (r) => "<tr>" + r.map((x) => "<td>" + x + "</td>").join("") + "</tr>",
+        )
+        .join("") +
+      "</table>";
+    __SCRIPT__;
+    $("nav").onchange = draw;
+    draw();
+  </script>
+</html>

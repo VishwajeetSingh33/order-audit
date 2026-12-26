@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>ORDER AUDIT | Vishwajeet Singh</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font: 15px system-ui;
+      background: #f2f5f7;
+      color: #14283a;
+      max-width: 1260px;
+      margin: auto;
+      padding: 0 4% 40px;
+    }
+    header,
+    .line,
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+    header {
+      border-bottom: 1px solid #cbd6dd;
+      padding: 21px 0;
+    }
+    a,
+    b {
+      color: #086556;
+    }
+    a {
+      text-decoration: none;
+      font-weight: 600;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    strong {
+      letter-spacing: 2px;
+    }
+    h1 {
+      font-size: clamp(28px, 3vw, 42px);
+      margin: 24px 0 7px;
+      letter-spacing: -1px;
+    }
+    h2 {
+      font-size: 19px;
+      margin: 0 0 10px;
+    }
+    p {
+      line-height: 1.55;
+      margin: 6px 0 15px;
+    }
+    small,
+    footer {
+      color: #506479;
+      font-size: 13px;
+    }
+    select,
+    input,
+    button {
+      font: inherit;
+      padding: 9px 12px;
+      border: 1px solid #bccdd2;
+      background: white;
+      color: inherit;
+      border-radius: 8px;
+      max-width: 100%;
+    }
+    button {
+      background: #125c55;
+      color: white;
+      cursor: pointer;
+    }
+    article,
+    section {
+      background: white;
+      border: 1px solid #dae2e5;
+      border-radius: 14px;
+      padding: 19px;
+      min-width: 0;
+      overflow: auto;
+    }
+    article:first-child {
+      background: #15394a;
+      color: white;
+    }
+    article:first-child small {
+      color: #bfe9df;
+    }
+    article div {
+      font-weight: 650;
+      font-size: clamp(22px, 2.3vw, 32px);
+      margin-top: 6px;
+    }
+    .cards,
+    .split {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin: 16px 0;
+    }
+    .split {
+      grid-template-columns: 1.3fr 1fr;
+    }
+    .bar {
+      display: grid;
+      grid-template-columns: minmax(125px, 34%) 1fr 85px;
+      gap: 10px;
+      align-items: center;
+      margin: 14px 0;
+      font-size: 14px;
+    }
+    .track {
+      background: #edf3f4;
+      border-radius: 4px;
+    }
+    em {
+      display: block;
+      height: 12px;
+      background: #147f74;
+      border-radius: 4px;
+    }
+    .bar:first-of-type em {
+      background: #ce6336;
+    }
+    output {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-size: 14px;
+    }
+    th,
+    td {
+      border-bottom: 1px solid #e4eaef;
+      padding: 11px 8px;
+      white-space: nowrap;
+    }
+    th {
+      color: #52687a;
+      font-size: 12px;
+    }
+    td:first-child,
+    th:first-child {
+      text-align: left;
+    }
+    footer {
+      margin-top: 20px;
+    }
+    aside {
+      background: #e1f2ec;
+      border-radius: 9px;
+      padding: 14px;
+      margin-top: 12px;
+      line-height: 1.6;
+    }
+    pre {
+      white-space: pre-wrap;
+      background: #15394a;
+      color: #d6fff4;
+      padding: 15px;
+      border-radius: 10px;
+    }
+    form {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    input {
+      flex: 1;
+      min-width: 180px;
+    }
+    label {
+      font-size: 13px;
+    }
+    label select {
+      margin-left: 5px;
+    }
+    nav {
+      justify-content: start;
+    }
+    @media (max-width: 800px) {
+      .cards {
+        grid-template-columns: 1fr 1fr;
+      }
+      .split {
+        grid-template-columns: 1fr;
+      }
+      article,
+      section {
+        padding: 12px;
+      }
+      .bar {
+        grid-template-columns: 120px 1fr 70px;
+        gap: 5px;
+        font-size: 13px;
+      }
+    }
+  </style>
+  <header>
+    <strong>ORDER AUDIT</strong
+    ><small>SYNTHETIC DATA &nbsp; / &nbsp; PORTFOLIO STUDY</small
+    ><a href="https://github.com/VishwajeetSingh33/order-audit"
+      >View on GitHub ↗</a
+    >
+  </header>
+  <h1>Which order exceptions need review?</h1>
+  <p>
+    5,000 simulated orders · 15 controls · 300 deliberately injected errors.
+  </p>
+  <nav></nav>
+  <main></main>
+  <footer>
+    Vishwajeet Singh &nbsp; · &nbsp; Review amounts are estimates, not realized
+    losses.
+  </footer>
+  <script>
+    const rows = [
+  {
+    "rule": "R01",
+    "name": "Duplicate capture",
+    "owner": "Payments",
+    "severity": "Critical",
+    "hits": 20,
+    "seeded": 20,
+    "correct": 20,
+    "exposure": 95570,
+    "example": 246,
+    "action": "Compare gateway references before voiding an extra capture",
+    "requirement": "Accept only the earliest capture of each transaction ID"
+  },
+  {
+    "rule": "R02",
+    "name": "Discount cap",
+    "owner": "Pricing",
+    "severity": "High",
+    "hits": 20,
+    "seeded": 20,
+    "correct": 20,
+    "exposure": 10220,
+    "example": 338,
+    "action": "Require a promotion approval at checkout",
+    "requirement": "Keep the applied discount at or below the approved 20 percent cap"
+  },
+  {
+    "rule": "R03",
+    "name": "Negative discount",
+    "owner": "Pricing",
+    "severity": "High",
+    "hits": 20,
+    "seeded": 20,
+    "correct": 20,
+    "exposure": 1000,
+    "example": 176,
+    "action": "Reject negative adjustments at entry",
+    "requirement": "Apply a nonnegative discount"
+  },
+  {
+    "rule": "R04",
+    "name": "Quantity",
+    "owner": "Fulfilment",
+    "severity": "High",
+    "hits": 20,
+    "seeded": 20,
+    "correct": 20,
+    "exposure": 0,
+    "example": 106,
+    "action": "Validate the basket before reserving stock",
+    "requirement": "Require a positive quantity"
+  },
+  {
+    "rule": "R05",
+    "name": "Unit price",
+    "owner": "Catalog",
+    "severity": "High",
+    "hits": 20,
+    "seeded": 20,
+    "correct": 20,
+    "exposure": 0,
+    "example": 132,
+    "action": "Reject invalid prices on import",
+    "requirement": "Require a positive unit price"
+  },
+  {
+    "rule": "R06",
+    "name": "Missing customer",
+    "owner": "Sales",
+    "severity": "Medium",
+    "hits": 20,
+    "seeded": 20,
+    "correct": 20,
+    "exposure": 0,
+    "example": 408,
+    "action": "Require a buyer or guest key",
+    "requirement": "Record a customer key on every order"
+  },
+  {
+    "rule": "R07",
+    "name": "Unknown customer",
+    "owner": "Sales",
+    "severity": "Medium",
+    "hits": 20,
+    "seeded": 20,
+    "correct": 20,
+    "exposure": 0,
+    "example": 466,
+    "action": "Check dimension refresh before replaying orphan orders",
+    "requirement": "Match each populated buyer key to a registered customer"
+  },
+  {
+    "rule": "R08",
+    "name": "Delivery chronology",
+    "owner": "Fulfilment",
+    "severity": "Medium",
+    "hits": 20,
+    "seeded": 20,
+    "correct": 20,
+    "exposure": 0,
+    "example": 44,
+    "action": "Reconcile carrier and checkout timestamps",
+    "requirement": "Deliver orders on or after the order date"
+  },
+  {
+    "rule": "R09",
+    "name": "Missing delivery date",
+    "owner": "Fulfilment",
+    "severity": "Medium",
+    "hits": 20,
+    "seeded": 20,
+    "correct": 20,
+    "exposure": 0,
+    "example": 378,
+    "action": "Backfill verified carrier confirmations",
+    "requirement": "Record the delivery date when status is Delivered"
+  },
+  {
+    "rule": "R10",
+    "name": "Cancelled capture",
+    "owner": "Payments",
+    "severity": "Critical",
+    "hits": 20,
+    "seeded": 20,
+    "correct": 20,
+    "exposure": 105525,
+    "example": 1396,
+    "action": "Reconcile the cancellation and refund queues",
+    "requirement": "Leave zero net captured amount after cancellation"
+  },
+  {
+    "rule": "R11",
+    "name": "Excess refund",
+    "owner": "Finance",
+    "severity": "Critical",
+    "hits": 20,
+    "seeded": 20,
+    "correct": 20,
+    "exposure": 2000,
+    "example": 86,
+    "action": "Lock the available balance during reimbursement",
+    "requirement": "Limit cumulative refunds to captured funds"
+  },
+  {
+    "rule": "R12",
+    "name": "Negative refund",
+    "owner": "Finance",
+    "severity": "High",
+    "hits": 20,
+    "seeded": 20,
+    "correct": 20,
+    "exposure": 500,
+    "example": 252,
+    "action": "Normalize refund signs before ledger ingestion",
+    "requirement": "Record refunds as nonnegative amounts"
+  },
+  {
+    "rule": "R13",
+    "name": "Line mismatch",
+    "owner": "Finance",
+    "severity": "High",
+    "hits": 20,
+    "seeded": 20,
+    "correct": 20,
+    "exposure": 2000,
+    "example": 288,
+    "action": "Recalculate lines from the approved price snapshot",
+    "requirement": "Match gross value to valid quantity times unit price"
+  },
+  {
+    "rule": "R14",
+    "name": "Payment mismatch",
+    "owner": "Finance",
+    "severity": "High",
+    "hits": 20,
+    "seeded": 20,
+    "correct": 20,
+    "exposure": 800,
+    "example": 344,
+    "action": "Compare settlement totals with invoice balances",
+    "requirement": "Capture the discounted invoice value on delivered orders"
+  },
+  {
+    "rule": "R15",
+    "name": "Currency",
+    "owner": "Treasury",
+    "severity": "Medium",
+    "hits": 20,
+    "seeded": 20,
+    "correct": 20,
+    "exposure": 0,
+    "example": 318,
+    "action": "Route international orders to a separate ledger",
+    "requirement": "Use INR for all orders in this domestic ledger"
+  }
+],
+      extra = {"R01": {"benefit": "prevent double billing", "sql": "-- R01 Duplicate capture\nSELECT id, 'R01' AS rule, paid AS exposure\nFROM orders o WHERE EXISTS (SELECT 1 FROM orders b WHERE b.tx=o.tx AND b.id<o.id);"}, "R02": {"benefit": "protect margin", "sql": "-- R02 Discount cap\nSELECT id, 'R02' AS rule, discount-gross/5 AS exposure\nFROM orders o WHERE discount>gross*0.2;"}, "R03": {"benefit": "avoid overcharging customers", "sql": "-- R03 Negative discount\nSELECT id, 'R03' AS rule, -discount AS exposure\nFROM orders o WHERE discount<0;"}, "R04": {"benefit": "avoid empty shipments", "sql": "-- R04 Quantity\nSELECT id, 'R04' AS rule, 0 AS exposure\nFROM orders o WHERE qty<=0;"}, "R05": {"benefit": "avoid invalid catalogue values", "sql": "-- R05 Unit price\nSELECT id, 'R05' AS rule, 0 AS exposure\nFROM orders o WHERE price<=0;"}, "R06": {"benefit": "preserve traceability", "sql": "-- R06 Missing customer\nSELECT id, 'R06' AS rule, 0 AS exposure\nFROM orders o WHERE customer IS NULL OR trim(customer)='';"}, "R07": {"benefit": "link orders to valid accounts", "sql": "-- R07 Unknown customer\nSELECT id, 'R07' AS rule, 0 AS exposure\nFROM orders o WHERE customer IS NOT NULL AND trim(customer)<>'' AND NOT EXISTS (SELECT 1 FROM customers c WHERE c.code=o.customer);"}, "R08": {"benefit": "maintain trustworthy lead times", "sql": "-- R08 Delivery chronology\nSELECT id, 'R08' AS rule, 0 AS exposure\nFROM orders o WHERE delivered<placed;"}, "R09": {"benefit": "support delivery disputes", "sql": "-- R09 Missing delivery date\nSELECT id, 'R09' AS rule, 0 AS exposure\nFROM orders o WHERE state='Delivered' AND delivered IS NULL;"}, "R10": {"benefit": "prevent retained customer funds", "sql": "-- R10 Cancelled capture\nSELECT id, 'R10' AS rule, paid-refund AS exposure\nFROM orders o WHERE state='Cancelled' AND paid>refund;"}, "R11": {"benefit": "avoid excess payouts", "sql": "-- R11 Excess refund\nSELECT id, 'R11' AS rule, refund-paid AS exposure\nFROM orders o WHERE refund>paid;"}, "R12": {"benefit": "keep settlement signs consistent", "sql": "-- R12 Negative refund\nSELECT id, 'R12' AS rule, -refund AS exposure\nFROM orders o WHERE refund<0;"}, "R13": {"benefit": "reconcile the invoice", "sql": "-- R13 Line mismatch\nSELECT id, 'R13' AS rule, abs(gross-qty*price) AS exposure\nFROM orders o WHERE qty>0 AND price>0 AND gross<>qty*price;"}, "R14": {"benefit": "identify short or excess collections", "sql": "-- R14 Payment mismatch\nSELECT id, 'R14' AS rule, abs(paid-gross+discount) AS exposure\nFROM orders o WHERE state='Delivered' AND paid<>gross-discount;"}, "R15": {"benefit": "avoid mixing currencies", "sql": "-- R15 Currency\nSELECT id, 'R15' AS rule, 0 AS exposure\nFROM orders o WHERE currency IS NULL OR currency<>'INR';"}},
+      $ = (s) => document.querySelector(s),
+      sum = (a, k) => a.reduce((t, x) => t + x[k], 0),
+      f = (n) => n.toLocaleString("en-IN", { maximumFractionDigits: 1 }),
+      pc = (n, d) => (d ? f((100 * n) / d) + "%" : "—"),
+      money = (n) => "₹" + f(n),
+      uni = (k) => [...new Set(rows.map((x) => x[k]))];
+    const option = (k, label, all) =>
+      "<label>" +
+      label +
+      ' <select id="' +
+      k +
+      '"><option value="">' +
+      all +
+      "</option>" +
+      uni(k)
+        .map((x) => "<option>" + x + "</option>")
+        .join("") +
+      "</select></label>";
+    const cards = (a) =>
+      '<div class="cards">' +
+      a
+        .map(
+          ([k, v]) =>
+            "<article><small>" + k + "</small><div>" + v + "</div></article>",
+        )
+        .join("") +
+      "</div>";
+    const panel = (h, s) => "<section><h2>" + h + "</h2>" + s + "</section>";
+    function bars(a, format = f) {
+      let max = Math.max(1, ...a.map((x) => x[1]));
+      return a
+        .sort((a, b) => b[1] - a[1])
+        .map(
+          ([k, n]) =>
+            '<div class="bar"><span>' +
+            k +
+            '</span><div class="track"><em style="width:' +
+            (100 * n) / max +
+            '%"></em></div><output>' +
+            format(n) +
+            "</output></div>",
+        )
+        .join("");
+    }
+    const table = (keys, a) =>
+      "<table><tr>" +
+      keys.map((k) => "<th>" + k + "</th>").join("") +
+      "</tr>" +
+      a
+        .map(
+          (r) => "<tr>" + r.map((x) => "<td>" + x + "</td>").join("") + "</tr>",
+        )
+        .join("") +
+      "</table>";
+    $("nav").innerHTML =
+  option("owner", "Team", "All owners") +
+  option("severity", "Priority", "All severities") +
+  '<a href="https://github.com/VishwajeetSingh33/order-audit/blob/main/reports/defects.md">Defect summaries ↗</a>';
+function draw() {
+  let a = rows.filter(
+      (x) =>
+        (!$("#owner").value || x.owner == $("#owner").value) &&
+        (!$("#severity").value || x.severity === $("#severity").value),
+    ),
+    s = (k) => sum(a, k);
+  if (!a.length) {
+    $("main").innerHTML =
+      "<aside>No rules match these filters. Select another team or severity.</aside>";
+    return;
+  }
+  a.sort((a, b) => b.exposure - a.exposure);
+  let x = a[0];
+  $("main").innerHTML =
+    cards([
+      ["Potential exposure", money(s("exposure"))],
+      ["Flags", f(s("hits"))],
+      ["Seeded recall", pc(s("correct"), s("seeded"))],
+      ["False positives", s("hits") - s("correct")],
+    ]) +
+    '<div class="split">' +
+    panel(
+      "Review amounts by rule",
+      bars(
+        a.slice(0, 6).map((x) => [x.name, x.exposure]),
+        money,
+      ) +
+        "<small>Up to six rules. Zero means no estimated monetary exposure.</small>",
+    ) +
+    panel(
+      "First review · " + x.owner,
+      "<h2>" +
+        x.rule +
+        " / " +
+        x.name +
+        "</h2><p>" +
+        x.requirement +
+        ".</p><aside>" +
+        x.action +
+        ". Example order <b>#" +
+        x.example +
+        "</b>.</aside><p>Each order in this fixture has at most one seeded error. Review amounts include overcharges, undercharges and refund discrepancies.</p>",
+    ) +
+    "</div>" +
+    panel(
+      "Control register",
+      table(
+        ["Rule", "Team", "Severity", "Seeded", "Detected", "Review amount"],
+        a.map((x) => [
+          x.rule + " · " + x.name,
+          x.owner,
+          x.severity,
+          x.seeded,
+          x.correct,
+          money(x.exposure),
+        ]),
+      ),
+    ) +
+    "<br>" +
+    panel(
+      "Draft a requirement",
+      '<p>Describe a control to retrieve a proposed story, acceptance test and SQL from the full policy catalog.</p><form><input aria-label="Requirement" placeholder="Prevent duplicate transactions"><button>Draft</button></form><div id="draft"></div>',
+    );
+  function draft(q) {
+    let hits = rows
+      .map((r) => [
+        r,
+        [...new Set(q.toLowerCase().match(/[a-z]+/g) || [])].filter(
+          (w) =>
+            w.length > 3 &&
+            (r.name + " " + r.requirement + " " + r.action)
+              .toLowerCase()
+              .includes(w.slice(0, 5)),
+        ).length,
+      ])
+      .sort((a, b) => b[1] - a[1]);
+    let [r, n] = hits[0];
+    $("#draft").innerHTML = n
+      ? "<aside><b>Closest control · " +
+        r.rule +
+        "</b><p>As a " +
+        r.owner +
+        " analyst, I want to " +
+        r.requirement.toLowerCase() +
+        " so I can " +
+        extra[r.rule].benefit +
+        ".</p>Given order " +
+        r.example +
+        ", when this control runs, expect one " +
+        r.rule +
+        " exception. Order 1 should pass. Confirm the match before use.</aside><pre>" +
+        extra[r.rule].sql.replaceAll("<", "&lt;") +
+        "</pre>"
+      : "<aside>No matching policy found.</aside>";
+  }
+  $("form").onsubmit = (e) => {
+    e.preventDefault();
+    draft($("input").value);
+  };
+  draft("duplicate transactions");
+}
+;
+    $("nav").onchange = draw;
+    draw();
+  </script>
+</html>
